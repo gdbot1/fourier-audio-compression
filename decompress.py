@@ -7,7 +7,7 @@ from scipy.io import wavfile
 from_path = "compressed/compressed_music.bot1" # Path to .bot1 file (compressed)
 to_path = "decompressed/decompressed_music.wav" # Path to save .WAV audio file
 count = 20 # Count of frequencies in a single sound sample
-delta = 100 # Length of single sample (in ms)
+delta = 100 # Length of single sample (t = s / delta)
 fs = 44100 # Count of values per second in outer file
 
 interval = (int)(fs / delta)

@@ -7,8 +7,8 @@ from scipy.io import wavfile
 from_path = "raw/music.wav" # Path to original .WAV audio file
 to_path = "compressed/compressed_music.bot1" # Path to save .bot1 audio file (compressed)
 count = 20 # Count of frequencies in a single sound sample
-delta = 100 # Length of single sample (in ms)
-from_frequencies = 20 # Start of a frequencies limit
+delta = 100 # Length of single sample (t = s / delta)
+from_frequencies = 50 # Start of a frequencies limit
 to_frequencies = 20000 # End of a frequencies limit
 delta_frequencies = 20 # Frequencie's step
 
@@ -79,7 +79,6 @@ for i in range(intervals):
     frequencies = []
     
     prelastA = math.inf
-    lastA = math.inf
     (lastA, lastF, lastX, lastY) = (math.inf, 0, 0, 0)
     for f in range(from_frequencies, to_frequencies, delta_frequencies):
         # x = int(i, i + 1)g(t)cos(2Pift)dt, y = -int(i, i + 1)g(t)sin(2Pift)
